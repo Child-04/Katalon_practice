@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestCaseEntity>
    <description></description>
-   <name>TC_01_Register</name>
+   <name>03_Signup_EmptyName_ShowValidMessage</name>
    <tag></tag>
    <comment></comment>
-   <testCaseGuid>2e5689fc-4c5b-4714-a76f-0d978eb63739</testCaseGuid>
+   <testCaseGuid>0da8c7cc-4648-4a3b-8629-a17e6d0d490b</testCaseGuid>
 </TestCaseEntity>

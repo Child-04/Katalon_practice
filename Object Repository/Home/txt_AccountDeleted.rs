@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>txt_Title</name>
+   <name>txt_AccountDeleted</name>
    <tag></tag>
-   <elementGuidId>0e8c4c3c-5e00-4512-8f72-a4983a9781bd</elementGuidId>
+   <elementGuidId>b2508851-7152-440b-905d-e47fca1381a6</elementGuidId>
    <selectorCollection>
-      <entry>
-         <key>XPATH</key>
-         <value>//label[text() = 'Title']</value>
-      </entry>
       <entry>
          <key>BASIC</key>
          <value></value>
+      </entry>
+      <entry>
+         <key>XPATH</key>
+         <value>//b[text()='Account Deleted!']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

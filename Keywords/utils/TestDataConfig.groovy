@@ -26,6 +26,20 @@ public class TestDataConfig {
 	public static final String SIGNUP_URL = 'https://automationexercise.com/signup'
 
 	public static final String DEFAULT_NAME = 'AutomationUser'
+	public static final String DEFAULT_PASSWORD = 'User_password'
 	public static final String EMAIL_PREFIX = 'auto_user'
 	public static final String EMAIL_DOMAIN = '@mailinator.com'
+	
+	public static final String BIRTH_DAY = '12'
+	public static final String BIRTH_MONTH ='5'
+	public static final String BIRTH_YEAR ='2005'
+	public static final String FIRST_NAME = 'FIRSTNAME'
+	public static final String LAST_NAME = 'LASTNAME'
+	public static final String COMPANY = 'TMA'
+	public static final String ADDRESS1 = '12 abc'
+	public static final String ADDRESS2 = '23 ABC'
+	public static final String STATE = '123ABC'
+	public static final String CITY = 'HCM'
+	public static final String ZIPCODE = '123'
+	public static final String MOBILE_NUMBER = '123456789'
 }
