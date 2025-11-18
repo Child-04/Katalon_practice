@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestCaseEntity>
    <description></description>
-   <name>03_Signup_EmptyName_ShowValidMessage</name>
+   <name>03 Login Successfully</name>
    <tag></tag>
    <comment></comment>
-   <testCaseGuid>0da8c7cc-4648-4a3b-8629-a17e6d0d490b</testCaseGuid>
+   <testCaseGuid>8be84c74-d02a-4897-9df0-bcc1056a2c37</testCaseGuid>
 </TestCaseEntity>

@@ -5,16 +5,13 @@ import utils.TestDataConfig as Config
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.configuration.RunConfiguration
+import com.kms.katalon.core.testcase.TestCaseFactory
 
-// 1 Lấy dữ liệu từ file cấu hình + sinh email ngẫu nhiên
 String name = Config.DEFAULT_NAME
+String password = Config.DEFAULT_PASSWORD
 String email = RandomGenerator.generateRandomEmail(Config.EMAIL_PREFIX, Config.EMAIL_DOMAIN)
 
-RunConfiguration.set  <String>('GlobalVariable.username_for_login', name)
-RunConfiguration.set  <String>('GlobalVariable.email_for_login', email)
-RunConfiguration.set  <String>('GlobalVariable.password_for_login', password)
 
-// In ra log để kiểm tra
 KeywordUtil.logInfo("Generated Name: " + name)
 KeywordUtil.logInfo("Generated Email: " + email)
 
@@ -24,6 +21,15 @@ WebUI.setText(findTestObject('Register/input_Name'), name)
 
 'Enter Email in Email Address field'
 WebUI.setText(findTestObject('Register/input_Signup_Email'), email)
+
+WebUI.callTestCase(
+	TestCaseFactory.findTestCase('Register/03 Login Successfully'),
+	[
+		('email')    : email,
+		('password') : password
+	],
+	FailureHandling.STOP_ON_FAILURE
+)
 
 'Click Signup button'
 WebUI.click(findTestObject('Register/btn_Signup'))
@@ -104,6 +110,10 @@ WebUI.click(findTestObject('Account/btn_continue'))
 WebUI.verifyElementText(findTestObject('Home/btn_LoggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
 KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
 
+'Click Logout button'
+WebUI.click(findTestObject('Home/btn_Logout'))
+
+
 //'Click Delete Account button'
 //WebUI.click(findTestObject('Home/btn_DeleteAccount'))
 //
@@ -111,5 +121,5 @@ KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
 //WebUI.verifyElementPresent(findTestObject('Home/txt_AccountDeleted'), 10)
 //KeywordUtil.logInfo("Verified 'ACCOUNT DELETED!' message is visible.")
 
-'Click Continue button'
-WebUI.click(findTestObject('Home/btn_continue'))
+//'Click Continue button'
+//WebUI.click(findTestObject('Home/btn_continue'))
