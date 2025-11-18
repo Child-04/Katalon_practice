@@ -41,6 +41,7 @@ WebUI.click(findTestObject('Register/btn_Login'))
 'Verify that Logged in as username is visible'
 WebUI.verifyElementText(findTestObject('Home/btn_LoggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
 KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
+WebUI.takeScreenshot()
 
 'Click Logout button'
 WebUI.click(findTestObject('Home/btn_Logout'))
@@ -52,6 +53,7 @@ WebUI.click(findTestObject('Home/btn_Logout'))
 //'Verify that ACCOUNT DELETED! is visible'
 //WebUI.verifyElementPresent(findTestObject('Home/txt_AccountDeleted'), 10)
 //KeywordUtil.logInfo("Verified 'ACCOUNT DELETED!' message is visible.")
+//WebUI.takeScreenshot()
 
 //'Click Continue button'
 //WebUI.click(findTestObject('Home/btn_continue'))

@@ -43,6 +43,7 @@ WebUI.verifyMatch(currentUrl, Config.SIGNUP_URL, false, FailureHandling.CONTINUE
 // Find the element for the title 'ENTER ACCOUNT INFORMATION'
 WebUI.verifyElementVisible(findTestObject('Account/txt_EnterAccountInfo'))
 KeywordUtil.logInfo("Verified 'ENTER ACCOUNT INFORMATION' is visible.")
+WebUI.takeScreenshot()
 
 'Select Title (Mr.)'
 WebUI.click(findTestObject('Account/rad_Mr'))
@@ -102,6 +103,7 @@ WebUI.click(findTestObject('Account/btn_create'))
 'Verify that ACCOUNT CREATED! is visible'
 WebUI.verifyElementPresent(findTestObject('Account/txt_AccountCreated'), 20) // Wait up to 10 seconds
 KeywordUtil.logInfo("Verified 'ACCOUNT CREATED!' message is visible.")
+WebUI.takeScreenshot()
 
 'Click Continue button'
 WebUI.click(findTestObject('Account/btn_continue'))
@@ -109,6 +111,7 @@ WebUI.click(findTestObject('Account/btn_continue'))
 'Verify that Logged in as username is visible'
 WebUI.verifyElementText(findTestObject('Home/btn_LoggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
 KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
+WebUI.takeScreenshot()
 
 'Click Logout button'
 WebUI.click(findTestObject('Home/btn_Logout'))
@@ -120,6 +123,7 @@ WebUI.click(findTestObject('Home/btn_Logout'))
 //'Verify that ACCOUNT DELETED! is visible'
 //WebUI.verifyElementPresent(findTestObject('Home/txt_AccountDeleted'), 10)
 //KeywordUtil.logInfo("Verified 'ACCOUNT DELETED!' message is visible.")
+//WebUI.takeScreenshot()
 
 //'Click Continue button'
 //WebUI.click(findTestObject('Home/btn_continue'))
