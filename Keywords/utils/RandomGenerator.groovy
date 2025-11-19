@@ -26,10 +26,9 @@ import java.util.Date
 public class RandomGenerator {
 
 	@Keyword
-	def static String generateRandomEmail(String prefix, String domain) {
-		String timestamp = new SimpleDateFormat("ddHH").format(new Date())
-		return prefix + "_" + timestamp + domain
-
+	def static String generateRandomEmail(String domain) {
+		String timestamp = new SimpleDateFormat("mmddHH").format(new Date())
+		return timestamp + domain
 	}
 
 
@@ -61,7 +60,7 @@ public class RandomGenerator {
 		return String.valueOf(randomYear)
 	}
 
-	
+
 	@Keyword
 	def static String getRandomCountry() {
 		String[] countries = [

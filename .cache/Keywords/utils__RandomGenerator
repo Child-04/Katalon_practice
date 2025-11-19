@@ -1,5 +1,5 @@
 {
-  "keywordFileContentHash": "6390576EF5CAE2E69ABDA2F3C07A0207",
+  "keywordFileContentHash": "C8368B03EEC13B1500ACC86B4DF1C74A",
   "keywordClasses": [
     {
       "name": "utils.RandomGenerator",
@@ -33,31 +33,26 @@
                 "errorOnParsing": false
               }
             }
-          ],
-          "javadoc": ""
+          ]
         },
         {
           "name": "getRandomDay",
-          "parameters": [],
-          "javadoc": ""
+          "parameters": []
         },
         {
           "name": "getRandomMonth",
-          "parameters": [],
-          "javadoc": ""
+          "parameters": []
         },
         {
           "name": "getRandomBirthYear",
-          "parameters": [],
-          "javadoc": ""
+          "parameters": []
         },
         {
           "name": "getRandomCountry",
-          "parameters": [],
-          "javadoc": ""
+          "parameters": []
         }
       ]
     }
   ],
-  "javadocParsed": true
+  "javadocParsed": false
 }

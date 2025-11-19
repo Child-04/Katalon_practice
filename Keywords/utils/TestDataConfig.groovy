@@ -22,6 +22,7 @@ import internal.GlobalVariable
 
 public class TestDataConfig {
 
+	public static final String HOME_URL = 'https://automationexercise.com/'
 	public static final String LOGIN_URL = 'https://automationexercise.com/login'
 	public static final String SIGNUP_URL = 'https://automationexercise.com/signup'
 

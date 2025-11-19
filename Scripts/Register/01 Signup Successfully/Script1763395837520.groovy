@@ -6,11 +6,12 @@ import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.configuration.RunConfiguration
 import com.kms.katalon.core.testcase.TestCaseFactory
+import utils.ShareData 
 
 String name = Config.DEFAULT_NAME
 String password = Config.DEFAULT_PASSWORD
-String email = RandomGenerator.generateRandomEmail(Config.EMAIL_PREFIX, Config.EMAIL_DOMAIN)
-
+String email = RandomGenerator.generateRandomEmail(Config.EMAIL_DOMAIN)
+ShareData.setSavedEmail(email)
 
 KeywordUtil.logInfo("Generated Name: " + name)
 KeywordUtil.logInfo("Generated Email: " + email)
@@ -20,19 +21,19 @@ KeywordUtil.logInfo("Generated Email: " + email)
 WebUI.setText(findTestObject('Register/input_Name'), name)
 
 'Enter Email in Email Address field'
-WebUI.setText(findTestObject('Register/input_Signup_Email'), email)
+WebUI.setText(findTestObject('Register/input_signup_Email'), email)
 
-WebUI.callTestCase(
-	TestCaseFactory.findTestCase('Register/03 Login Successfully'),
-	[
-		('email')    : email,
-		('password') : password
-	],
-	FailureHandling.STOP_ON_FAILURE
-)
+//WebUI.callTestCase(
+//	TestCaseFactory.findTestCase('Register/03 Login Successfully'),
+//	[
+//		('email')    : email,
+//		('password') : password
+//	],
+//	FailureHandling.STOP_ON_FAILURE
+//)
 
 'Click Signup button'
-WebUI.click(findTestObject('Register/btn_Signup'))
+WebUI.click(findTestObject('Register/btn_signup'))
 
 'Verify nevigate Signup Page'
 String currentUrl = WebUI.getUrl()
@@ -41,12 +42,13 @@ WebUI.verifyMatch(currentUrl, Config.SIGNUP_URL, false, FailureHandling.CONTINUE
 
 'Verify that INTER ACCOUNT INFORMATION is visible'
 // Find the element for the title 'ENTER ACCOUNT INFORMATION'
-WebUI.verifyElementVisible(findTestObject('Account/txt_EnterAccountInfo'))
+WebUI.waitForElementVisible(findTestObject('Account/txt_enterAccountInfo'), 30)
+WebUI.verifyElementVisible(findTestObject('Account/txt_enterAccountInfo'))
 KeywordUtil.logInfo("Verified 'ENTER ACCOUNT INFORMATION' is visible.")
 WebUI.takeScreenshot()
 
 'Select Title (Mr.)'
-WebUI.click(findTestObject('Account/rad_Mr'))
+WebUI.click(findTestObject('Account/rad_mr'))
 
 'Enter Password'
 WebUI.setText(findTestObject('Account/input_password'), Config.DEFAULT_PASSWORD)
@@ -101,7 +103,7 @@ WebUI.setText(findTestObject('Account/input_mobilenumber'), Config.MOBILE_NUMBER
 WebUI.click(findTestObject('Account/btn_create'))
 
 'Verify that ACCOUNT CREATED! is visible'
-WebUI.verifyElementPresent(findTestObject('Account/txt_AccountCreated'), 20) // Wait up to 10 seconds
+WebUI.verifyElementPresent(findTestObject('Account/txt_accountCreated'), 20) // Wait up to 10 seconds
 KeywordUtil.logInfo("Verified 'ACCOUNT CREATED!' message is visible.")
 WebUI.takeScreenshot()
 
@@ -109,12 +111,12 @@ WebUI.takeScreenshot()
 WebUI.click(findTestObject('Account/btn_continue'))
 
 'Verify that Logged in as username is visible'
-WebUI.verifyElementText(findTestObject('Home/btn_LoggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
+WebUI.verifyElementText(findTestObject('Home/btn_loggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
 KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
 WebUI.takeScreenshot()
 
 'Click Logout button'
-WebUI.click(findTestObject('Home/btn_Logout'))
+WebUI.click(findTestObject('Home/btn_logout'))
 
 
 //'Click Delete Account button'

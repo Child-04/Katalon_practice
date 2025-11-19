@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>input_Name</name>
+   <name>input_name</name>
    <tag></tag>
    <elementGuidId>ebdb83e2-b942-4f60-b0af-eb37b54ea538</elementGuidId>
    <selectorCollection>

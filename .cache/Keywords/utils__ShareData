@@ -1,0 +1,35 @@
+{
+  "keywordFileContentHash": "7EE8B0EF0A0978A62AC9B779BFDA7E05",
+  "keywordClasses": [
+    {
+      "name": "utils.ShareData",
+      "keywordMethods": [
+        {
+          "name": "getSavedEmail",
+          "parameters": [],
+          "javadoc": ""
+        },
+        {
+          "name": "setSavedEmail",
+          "parameters": [
+            {
+              "name": "email",
+              "initialExpression": "",
+              "type": {
+                "fullClassName": "java.lang.String",
+                "unresolvedClassName": "String",
+                "isArray": false,
+                "isGnericsPlaceHolder": false,
+                "hasImmutableClassName": false,
+                "genericsTypes": [],
+                "errorOnParsing": false
+              }
+            }
+          ],
+          "javadoc": ""
+        }
+      ]
+    }
+  ],
+  "javadocParsed": true
+}

@@ -21,30 +21,32 @@ import utils.TestDataConfig as Config
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.configuration.RunConfiguration
+import utils.ShareData
 
 String password = Config.DEFAULT_PASSWORD
-String email = Config.EMAIL
 String name = Config.DEFAULT_NAME
+String email = ShareData.getSavedEmail()
 
 KeywordUtil.logInfo("Login Email: " + email)
 KeywordUtil.logInfo("Login Password: " + password)
 
 'Enter Email in Login Email field'
-WebUI.setText(findTestObject('Register/input_Login_Email'), email )
+WebUI.setText(findTestObject('Register/input_login_Email'), email )
 
 'Enter Password in Login Password field'
-WebUI.setText(findTestObject('Register/input_Password'), password)
+WebUI.setText(findTestObject('Register/input_password'), password)
 
 'Click Login button'
 WebUI.click(findTestObject('Register/btn_Login'))
 
 'Verify that Logged in as username is visible'
-WebUI.verifyElementText(findTestObject('Home/btn_LoggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
+WebUI.waitForElementVisible(findTestObject('Home/btn_loggedInAs'), 30)
+WebUI.verifyElementText(findTestObject('Home/btn_loggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
 KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
 WebUI.takeScreenshot()
 
 'Click Logout button'
-WebUI.click(findTestObject('Home/btn_Logout'))
+WebUI.click(findTestObject('Home/btn_logout'))
 
 
 //'Click Delete Account button'
