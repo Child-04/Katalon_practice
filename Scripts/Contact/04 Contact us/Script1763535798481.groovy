@@ -19,53 +19,48 @@ import org.openqa.selenium.Keys as Keys
 import com.kms.katalon.core.util.KeywordUtil
 import utils.TestDataConfig as Config
 import utils.ShareData
-import common.Custom.VerifyMessage
 
 
-String email = ShareData.getSavedEmail()
 String filePath = "D:\\Practice\\Data Files\\sample.txt"
 String currentUrl = WebUI.getUrl()
 
 'Click Contact us button'
+WebUI.waitForElementVisible(findTestObject('Home/btn_contactUs'), 10)
 WebUI.click(findTestObject('Home/btn_ContactUs'))
 
 'Verify that GET IN TOUCH is visible'
-WebUI.waitForElementVisible(findTestObject('Contact/txt_GetInTouch'), 30)
-WebUI.verifyElementVisible(findTestObject('Contact/txt_GetInTouch'))
-KeywordUtil.logInfo("Verified 'GET IN TOUCH' is visible.")
+WebUI.waitForElementVisible(findTestObject('Contact/txt_getInTouch'), 10)
+WebUI.verifyElementVisible(findTestObject('Contact/txt_getInTouch'))
 WebUI.takeScreenshot()
 
-'fILL Name'
-WebUI.setText(findTestObject('Contact/input_Name'), Config.DEFAULT_NAME)
+'fill Name'
+WebUI.setText(findTestObject('Contact/input_name'), Config.DEFAULT_NAME)
 
-'fILL Email'
-WebUI.setText(findTestObject('Contact/input_firstname'), email)
+'fill Email'
+WebUI.setText(findTestObject('Contact/input_email'), 'abc@gmail.com')
 
-'fILL Subject'
-WebUI.setText(findTestObject('Contact/input_firstname'), 'Feedback')
+'fill Subject'
+WebUI.setText(findTestObject('Contact/input_subject'), 'Feedback')
 
-'fILL Message'
-WebUI.setText(findTestObject('Contact/input_firstname'), 'Comment ABC 12233444 !!!!')
+'fill Message'
+WebUI.setText(findTestObject('Contact/input_message'), 'Comment ABC 12233444 !!!!')
 
 'Upload file'
-WebUI.sendKeys(findTestObject('Contact/btn_chooseFile'), filePath)
+WebUI.uploadFile(findTestObject('Contact/btn_chooseFile'), filePath)
+
+'Verify file uploaded matching with file upload in UI'
+CustomKeywords.'common.Custom.verifyFileUploaded'('sample.txt')
 
 'Click Submit button'
 WebUI.click(findTestObject('Contact/btn_Submit'))
 
-'CLick OK button'
-WebUI.waitForAlert(30)
+'Click OK button'
 WebUI.acceptAlert()
 
 'Verify Verify success message "Success! Your details have been submitted successfully." is visible'
 CustomKeywords.'common.Custom.verifySuccessMessage'('Contact/txt_submitedSuccessfully')
 
-'Click Home button'
-WebUI.click(findTestObject('Home/btn_home'))
 
-'verify that landed to home page successfully'
-// Gọi custom keyword verify URL
-CustomKeywords.'common.Custom.verifyHomePageUrl'()
 
 
 

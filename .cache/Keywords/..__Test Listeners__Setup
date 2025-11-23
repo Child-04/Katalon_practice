@@ -1,10 +1,10 @@
 {
-  "keywordFileContentHash": "C3E234C4ACBE4428DF6620D79CD9CA42",
+  "keywordFileContentHash": "2D31ED29BCAEF5CAD54ACE8DADCE51A3",
   "keywordClasses": [
     {
       "name": "Setup",
       "keywordMethods": []
     }
   ],
-  "javadocParsed": false
+  "javadocParsed": true
 }

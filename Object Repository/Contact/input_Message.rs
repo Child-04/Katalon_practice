@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//input[@name=&quot;message&quot;]</value>
+         <value>//textarea[@name='message']</value>
       </entry>
       <entry>
          <key>BASIC</key>

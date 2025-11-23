@@ -1,5 +1,5 @@
 {
-  "keywordFileContentHash": "C8368B03EEC13B1500ACC86B4DF1C74A",
+  "keywordFileContentHash": "34D44A0C1DEBA9DAF07B99766DF140CB",
   "keywordClasses": [
     {
       "name": "utils.RandomGenerator",
@@ -7,19 +7,6 @@
         {
           "name": "generateRandomEmail",
           "parameters": [
-            {
-              "name": "prefix",
-              "initialExpression": "",
-              "type": {
-                "fullClassName": "java.lang.String",
-                "unresolvedClassName": "String",
-                "isArray": false,
-                "isGnericsPlaceHolder": false,
-                "hasImmutableClassName": false,
-                "genericsTypes": [],
-                "errorOnParsing": false
-              }
-            },
             {
               "name": "domain",
               "initialExpression": "",
@@ -33,26 +20,11 @@
                 "errorOnParsing": false
               }
             }
-          ]
-        },
-        {
-          "name": "getRandomDay",
-          "parameters": []
-        },
-        {
-          "name": "getRandomMonth",
-          "parameters": []
-        },
-        {
-          "name": "getRandomBirthYear",
-          "parameters": []
-        },
-        {
-          "name": "getRandomCountry",
-          "parameters": []
+          ],
+          "javadoc": ""
         }
       ]
     }
   ],
-  "javadocParsed": false
+  "javadocParsed": true
 }

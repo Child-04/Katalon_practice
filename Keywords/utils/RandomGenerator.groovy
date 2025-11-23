@@ -32,47 +32,4 @@ public class RandomGenerator {
 	}
 
 
-	@Keyword
-	def static String getRandomDay() {
-		Random random = new Random()
-		return String.valueOf(random.nextInt(28) + 1)
-	}
-
-
-	@Keyword
-	def static String getRandomMonth() {
-		Random random = new Random()
-		return String.valueOf(random.nextInt(12) + 1)
-	}
-
-
-	@Keyword
-	def static String getRandomBirthYear() {
-		int minYear = 1900
-		int maxYear = 2021
-
-		Random random = new Random()
-
-		int range = maxYear - minYear + 1
-
-		int randomYear = random.nextInt(range) + minYear
-
-		return String.valueOf(randomYear)
-	}
-
-
-	@Keyword
-	def static String getRandomCountry() {
-		String[] countries = [
-			'United States',
-			'India',
-			'Canada',
-			'Australia',
-			'New Zealand',
-			'Israel',
-			'Singapore'
-		]
-		Random random = new Random()
-		return countries[random.nextInt(countries.length)]
-	}
 }

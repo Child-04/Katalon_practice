@@ -29,7 +29,7 @@ class Setup {
 	def openBrowser() {
 		WebUI.openBrowser('')
 		WebUI.maximizeWindow()
-		WebUI.navigateToUrl(Config.LOGIN_URL)
+		WebUI.navigateToUrl(Config.HOME_URL)
 	}
 	
 	@AfterTestCase

@@ -13,9 +13,6 @@ String password = Config.DEFAULT_PASSWORD
 String email = RandomGenerator.generateRandomEmail(Config.EMAIL_DOMAIN)
 ShareData.setSavedEmail(email)
 
-KeywordUtil.logInfo("Generated Name: " + name)
-KeywordUtil.logInfo("Generated Email: " + email)
-
 
 'Enter Name in Name field'
 WebUI.setText(findTestObject('Register/input_Name'), name)
@@ -23,25 +20,14 @@ WebUI.setText(findTestObject('Register/input_Name'), name)
 'Enter Email in Email Address field'
 WebUI.setText(findTestObject('Register/input_signup_Email'), email)
 
-//WebUI.callTestCase(
-//	TestCaseFactory.findTestCase('Register/03 Login Successfully'),
-//	[
-//		('email')    : email,
-//		('password') : password
-//	],
-//	FailureHandling.STOP_ON_FAILURE
-//)
-
 'Click Signup button'
 WebUI.click(findTestObject('Register/btn_signup'))
 
 'Verify nevigate Signup Page'
 String currentUrl = WebUI.getUrl()
-KeywordUtil.logInfo("Current URL after signup: " + currentUrl)
 WebUI.verifyMatch(currentUrl, Config.SIGNUP_URL, false, FailureHandling.CONTINUE_ON_FAILURE)
 
 'Verify that INTER ACCOUNT INFORMATION is visible'
-// Find the element for the title 'ENTER ACCOUNT INFORMATION'
 WebUI.waitForElementVisible(findTestObject('Account/txt_enterAccountInfo'), 30)
 WebUI.verifyElementVisible(findTestObject('Account/txt_enterAccountInfo'))
 KeywordUtil.logInfo("Verified 'ENTER ACCOUNT INFORMATION' is visible.")
@@ -53,14 +39,8 @@ WebUI.click(findTestObject('Account/rad_mr'))
 'Enter Password'
 WebUI.setText(findTestObject('Account/input_password'), Config.DEFAULT_PASSWORD)
 
-// Select Date of Birth (Day, Month, Year)
-String randomDay = CustomKeywords.'utils.RandomGenerator.getRandomDay'()
-String randomMonth = CustomKeywords.'utils.RandomGenerator.getRandomMonth'()
-String randomYear = CustomKeywords.'utils.RandomGenerator.getRandomBirthYear'()
-
-WebUI.selectOptionByValue(findTestObject('Account/sl_day'), randomDay, true)
-WebUI.selectOptionByValue(findTestObject('Account/sl_month'), randomMonth, true)
-WebUI.selectOptionByValue(findTestObject('Account/sl_years'), randomYear, true)
+'Select Date of Birth (Day, Month, Year)'
+CustomKeywords.'common.Actions.selectDate'('15','6','1995')
 
 'Select checkbox Sign up for our newsletter!'
 WebUI.click(findTestObject('Account/ckb_newsletter'))
@@ -84,8 +64,7 @@ WebUI.setText(findTestObject('Account/input_address1'), Config.ADDRESS1)
 WebUI.setText(findTestObject('Account/input_address2'), Config.ADDRESS2)
 
 'SELECT COUNTRY'
-String randomCountry = CustomKeywords.'utils.RandomGenerator.getRandomCountry'()
-WebUI.selectOptionByValue(findTestObject('Account/sl_country'), randomCountry, true)
+WebUI.selectOptionByValue(findTestObject('Account/sl_country'), 'Canada', true)
 
 'fILL State'
 WebUI.setText(findTestObject('Account/input_state'), Config.STATE)
