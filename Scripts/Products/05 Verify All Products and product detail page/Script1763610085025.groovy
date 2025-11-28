@@ -17,22 +17,11 @@ import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import internal.GlobalVariable as GlobalVariable
 import org.openqa.selenium.Keys as Keys
 
-'Verify products visible'
-WebUI.verifyElementVisible(findTestObject('Home/btn_products'))
+'Navigate to Product Page'
+CustomKeywords.'component.Products.navigateProductPage'()
 
-'Click Products'
-//WebUI.waitForElementVisible(findTestObject('Home/btn_products'), 10)
-WebUI.click(findTestObject('Home/btn_products'))
-
-'Verify user is navigated to ALL PRODUCTS page successfully'
-WebUI.verifyMatch(WebUI.getUrl(), 'https://automationexercise.com/products', false)
-
-//'Hover on product'
-WebUI.scrollToElement(findTestObject('Products/btn_viewProduct', ['Id' : '1']), 5)
-//CustomKeywords.'component.Products.hoverProductByIndex'(1)
-
-'Click on View Product of the first product'
-WebUI.click(findTestObject('Products/btn_viewProduct', ['Id' : '1']))
+'View products'
+CustomKeywords.'component.Products.viewProduct'(1)
 
 'Verify that detail detail is visible: product name, category, price, availability, condition, brand'
 WebUI.verifyElementVisible(findTestObject('ProductDetail/txt_name', ['name' : 'Blue Top']))

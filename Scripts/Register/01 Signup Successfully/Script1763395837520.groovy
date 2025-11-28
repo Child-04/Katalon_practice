@@ -14,14 +14,8 @@ String email = RandomGenerator.generateRandomEmail(Config.EMAIL_DOMAIN)
 ShareData.setSavedEmail(email)
 
 
-'Enter Name in Name field'
-WebUI.setText(findTestObject('Register/input_Name'), name)
-
-'Enter Email in Email Address field'
-WebUI.setText(findTestObject('Register/input_signup_Email'), email)
-
-'Click Signup button'
-WebUI.click(findTestObject('Register/btn_signup'))
+'Fill info to signup'
+CustomKeywords.'component.Register.signup'()
 
 'Verify nevigate Signup Page'
 String currentUrl = WebUI.getUrl()
@@ -33,57 +27,11 @@ WebUI.verifyElementVisible(findTestObject('Account/txt_enterAccountInfo'))
 KeywordUtil.logInfo("Verified 'ENTER ACCOUNT INFORMATION' is visible.")
 WebUI.takeScreenshot()
 
-'Select Title (Mr.)'
-WebUI.click(findTestObject('Account/rad_mr'))
-
-'Enter Password'
-WebUI.setText(findTestObject('Account/input_password'), Config.DEFAULT_PASSWORD)
-
-'Select Date of Birth (Day, Month, Year)'
-CustomKeywords.'common.Actions.selectDate'('15','6','1995')
-
-'Select checkbox Sign up for our newsletter!'
-WebUI.click(findTestObject('Account/ckb_newsletter'))
-
-'Select checkbox Receive special offers from our partners!'
-WebUI.click(findTestObject('Account/ckb_optin'))
-
-'fILL First Name'
-WebUI.setText(findTestObject('Account/input_firstname'), Config.FIRST_NAME)
-
-'Fill Last Name'
-WebUI.setText(findTestObject('Account/input_lastname'), Config.LAST_NAME)
-
-'Fill Company'
-WebUI.setText(findTestObject('Account/input_company'), Config.COMPANY)
-
-'Fill Address 1'
-WebUI.setText(findTestObject('Account/input_address1'), Config.ADDRESS1)
-
-'Fill Address 2'
-WebUI.setText(findTestObject('Account/input_address2'), Config.ADDRESS2)
-
-'SELECT COUNTRY'
-WebUI.selectOptionByValue(findTestObject('Account/sl_country'), 'Canada', true)
-
-'fILL State'
-WebUI.setText(findTestObject('Account/input_state'), Config.STATE)
-
-'Fill City'
-WebUI.setText(findTestObject('Account/input_city'), Config.CITY)
-
-'Fill Zipcode'
-WebUI.setText(findTestObject('Account/input_zipcode'), Config.ZIPCODE)
-
-'Fill Mobile Number'
-WebUI.setText(findTestObject('Account/input_mobilenumber'), Config.MOBILE_NUMBER)
-
-'Click Create Account button'
-WebUI.click(findTestObject('Account/btn_create'))
+'Fill details information'
+CustomKeywords.'component.Register.createAccount'()
 
 'Verify that ACCOUNT CREATED! is visible'
 WebUI.verifyElementPresent(findTestObject('Account/txt_accountCreated'), 20) // Wait up to 10 seconds
-KeywordUtil.logInfo("Verified 'ACCOUNT CREATED!' message is visible.")
 WebUI.takeScreenshot()
 
 'Click Continue button'
@@ -91,7 +39,6 @@ WebUI.click(findTestObject('Account/btn_continue'))
 
 'Verify that Logged in as username is visible'
 WebUI.verifyElementText(findTestObject('Home/btn_loggedInAs'), 'Logged in as ' + name, FailureHandling.STOP_ON_FAILURE)
-KeywordUtil.logInfo("Verified 'Logged in as " + name + "' is visible.")
 WebUI.takeScreenshot()
 
 'Click Logout button'

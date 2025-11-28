@@ -1,0 +1,21 @@
+{
+  "keywordFileContentHash": "9D4CB8A5863F2760CEA200165DF08F8D",
+  "keywordClasses": [
+    {
+      "name": "component.Register",
+      "keywordMethods": [
+        {
+          "name": "signup",
+          "parameters": [],
+          "javadoc": ""
+        },
+        {
+          "name": "createAccount",
+          "parameters": [],
+          "javadoc": ""
+        }
+      ]
+    }
+  ],
+  "javadocParsed": true
+}

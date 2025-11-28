@@ -35,7 +35,7 @@ public class Custom {
 
 	@Keyword
 	def verifyHomePageUrl() {
-		
+
 		String expectedUrl = "https://automationexercise.com/"
 		String currentUrl = WebUI.getUrl()
 		WebUI.verifyMatch(currentUrl, expectedUrl, false)
@@ -86,26 +86,24 @@ public class Custom {
 			WebUI.verifyMatch(actualNames.join(','), '.*' + expectedName + '.*', true)
 		}
 	}
-	
+
 	@Keyword
 	def verifyFileUploaded(String expectedFileName) {
 		WebDriver driver = DriverFactory.getWebDriver()
 
-		// Tìm input file theo name="upload_file"
 		WebElement fileInput = driver.findElement(By.name("upload_file"))
-
-		// Lấy giá trị của input sau khi upload
 		String uploadedValue = fileInput.getAttribute("value")
 
-		// Trình duyệt thường trả về "C:\fakepath\filename.ext"
 		String actualFileName = uploadedValue.substring(uploadedValue.lastIndexOf("\\") + 1)
-
-		// So sánh với tên mong đợi
 		if (actualFileName.equalsIgnoreCase(expectedFileName)) {
 			WebUI.comment("File đã được upload đúng: " + actualFileName)
 		} else {
 			WebUI.comment("File upload sai. Mong đợi: " + expectedFileName + " | Thực tế: " + actualFileName)
 			assert false
 		}
+	}
+	
+	@Keyword verifyAddressDetails() {
+		WebUI.verifyElementText(findTestObject('Object Repository/Page_Checkout/h2_AddressDetails'), 'Address Details')
 	}
 }

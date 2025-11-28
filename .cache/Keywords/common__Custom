@@ -1,5 +1,5 @@
 {
-  "keywordFileContentHash": "A26CCBE2DAF61D4B80AA85801899FB43",
+  "keywordFileContentHash": "D5DC02B62189F107A2F052EF11B272AE",
   "keywordClasses": [
     {
       "name": "common.Custom",
@@ -20,13 +20,11 @@
                 "errorOnParsing": false
               }
             }
-          ],
-          "javadoc": ""
+          ]
         },
         {
           "name": "verifyHomePageUrl",
-          "parameters": [],
-          "javadoc": ""
+          "parameters": []
         },
         {
           "name": "verifyProductDetail",
@@ -109,8 +107,7 @@
                 "errorOnParsing": false
               }
             }
-          ],
-          "javadoc": ""
+          ]
         },
         {
           "name": "verifySearchResults",
@@ -151,8 +148,7 @@
                 "errorOnParsing": false
               }
             }
-          ],
-          "javadoc": ""
+          ]
         },
         {
           "name": "verifyFileUploaded",
@@ -170,11 +166,14 @@
                 "errorOnParsing": false
               }
             }
-          ],
-          "javadoc": ""
+          ]
+        },
+        {
+          "name": "verifyAddressDetails",
+          "parameters": []
         }
       ]
     }
   ],
-  "javadocParsed": true
+  "javadocParsed": false
 }

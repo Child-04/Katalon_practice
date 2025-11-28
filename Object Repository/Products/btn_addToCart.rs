@@ -6,13 +6,11 @@
    <elementGuidId>e0ef8244-a519-4345-9699-fba79b819006</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>XPATH</key>
-         <value>//div[@class='productinfo text-center'][.//p[text()='${productName}']]//a
-</value>
+         <key>BASIC</key>
       </entry>
       <entry>
-         <key>BASIC</key>
-         <value></value>
+         <key>XPATH</key>
+         <value>//div[@class='productinfo text-center']//a[@data-product-id=&quot;${Id}&quot;]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

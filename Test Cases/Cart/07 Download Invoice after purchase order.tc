@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>07 Download Invoice after purchase order</name>
+   <tag></tag>
+   <comment></comment>
+   <testCaseGuid>cfd70436-6315-47b1-a003-e737c8e7d8e9</testCaseGuid>
+</TestCaseEntity>

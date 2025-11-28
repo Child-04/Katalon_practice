@@ -14,19 +14,52 @@ import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.testcase.TestCase
 import com.kms.katalon.core.testdata.TestData
 import com.kms.katalon.core.testobject.TestObject
+import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 
 import internal.GlobalVariable
 
-public class Actions {
+public class FileHelper {
+	
+	private static String getDownloadPath() {
+		return System.getProperty("user.home") + File.separator + "Downloads"
+	}
 
 	@Keyword
-	def selectDate(String day, String month, String year) {
+	def deleteFileIfExists(String fileName) {
+		String filePath = getDownloadPath() + File.separator + fileName
+		File file = new File(filePath)
+		
+		if (file.exists()) {
+			file.delete()
+		}
+	}
 
-		WebUI.selectOptionByValue(findTestObject('Account/sl_day'), day, true)
-		WebUI.selectOptionByValue(findTestObject('Account/sl_month'), month, true)
-		WebUI.selectOptionByValue(findTestObject('Account/sl_years'), year, true)
+
+	@Keyword
+	def verifyFileDownloaded(String fileName, int timeoutSeconds) {
+		String filePath = getDownloadPath() + File.separator + fileName
+		File file = new File(filePath)
+		
+		int waitCount = 0
+		while (!file.exists() && waitCount < timeoutSeconds) {
+			Thread.sleep(1000) 
+			waitCount++
+		}
+
+		if (file.exists()) {
+			if (file.length() > 0) {
+				KeywordUtil.markPassed("Download file successfuly: " + fileName)
+				return true
+			} else {
+				KeywordUtil.markFailed("File exists but is empty (0 bytes): " + fileName)
+				return false
+			}
+		} else {
+			KeywordUtil.markFailed("The following file was not found " + timeoutSeconds + " second: " + fileName)
+			return false
+		}
 	}
 }
